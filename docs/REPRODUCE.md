@@ -37,16 +37,17 @@ AlpaSim's cache. The wizard uses CATK weights from the AlpaSim Git LFS checkout.
 ## Run and compare
 
 ```bash
-SCENE=clipgt-a299c641-3565-4092-a554-f0f4e977d138
-scripts/run_vavam.sh runs/demo/vavam "$SCENE"
-VAVAM_TRACKER=linear scripts/run_vavam.sh runs/demo/vavam-linear "$SCENE"
-"$PY" scripts/make_gallery.py --out outputs/demo/comparison --panel-height 540 \
+SCENE=clipgt-4e05c75c-1fe9-4ff6-b94a-8e297c57a38a
+scripts/run_vavam.sh runs/demo/vavam "$SCENE" runtime.simulation_config.n_sim_steps=20
+VAVAM_TRACKER=linear scripts/run_vavam.sh runs/demo/vavam-linear "$SCENE" \
+  runtime.simulation_config.n_sim_steps=20
+"$PY" scripts/make_gallery.py --out outputs/demo/comparison \
   "Default tracker=runs/demo/vavam" "Linear tracker=runs/demo/vavam-linear"
 ```
 
 The launch script uses VaVAM-B's eight frames at 2 Hz and restores the
-checkpoint's muP base shapes. The first four seconds follow the recorded
-drive before VaVAM takes control. Each run uses independent policy and
+checkpoint's muP base shapes. This 10-second demo follows the recorded
+drive for four seconds before VaVAM takes control. Each run uses independent policy and
 CATK sampling. `VAVAM_RATE=4` replans twice as often and keeps the
 training frame spacing by sampling every other rendered frame.
 
