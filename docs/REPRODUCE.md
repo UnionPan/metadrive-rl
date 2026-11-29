@@ -1,0 +1,71 @@
+# Run VaVAM-B in AlpaSim
+
+Use a CUDA-capable Linux host with Docker and NVIDIA Container Toolkit,
+`uv`, Rust, Git LFS, and Conda. The commands assume the default AlpaSim checkout
+at `~/ext/alpasim`. The host runs the VaVAM driver and gsplat renderer.
+Docker runs the simulator, traffic, and vehicle tracker.
+
+## Set up
+
+From this repository:
+
+```bash
+scripts/setup_alpasim.sh
+git -C "$HOME/ext/alpasim" lfs pull --include "data/trafficsim-models/**"
+scripts/setup_render_env.sh
+ALPASIM="$HOME/ext/alpasim"
+PY="$ALPASIM/.venv/bin/python"
+uv pip install --python "$PY" -e . imageio-ffmpeg
+"$ALPASIM/data/download_vavam_assets.sh" --model VaVAM-B
+
+SHAPES="$ALPASIM/data/drivers/vavam/mup_shapes"
+mkdir -p "$SHAPES"
+for name in actionexpert_24layers_baseattentiondim256_baseembeddingdim64 gpt2_24layers_basewidth256; do
+  curl -fsSL "https://raw.githubusercontent.com/valeoai/VideoActionModel/v1.0.0/mup_shapes/$name.bsh" \
+    -o "$SHAPES/$name.bsh"
+done
+```
+
+Accept access to the [NuRec scenes](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles-NuRec)
+and authenticate with Hugging Face. Download the validation scenes to
+AlpaSim's cache. The wizard uses CATK weights from the AlpaSim Git LFS checkout.
+
+```bash
+"$PY" scripts/download_scenes.py configs/evaluation/splits.yaml "$ALPASIM" val_cl
+```
+
+## Run and compare
+
+```bash
+SCENE=clipgt-a299c641-3565-4092-a554-f0f4e977d138
+scripts/run_vavam.sh runs/demo/vavam "$SCENE"
+VAVAM_TRACKER=linear scripts/run_vavam.sh runs/demo/vavam-linear "$SCENE"
+"$PY" scripts/make_gallery.py --out outputs/demo/comparison --panel-height 540 \
+  "Default tracker=runs/demo/vavam" "Linear tracker=runs/demo/vavam-linear"
+```
+
+The launch script uses VaVAM-B's eight frames at 2 Hz and restores the
+checkpoint's muP base shapes. The first four seconds follow the recorded
+drive before VaVAM takes control. Each run uses independent policy and
+CATK sampling. `VAVAM_RATE=4` replans twice as often and keeps the
+training frame spacing by sampling every other rendered frame.
+
+Open the MP4 alongside `outputs/demo/comparison/index.md`. The raw
+AlpaSim logs are in `runs/demo/vavam/sim/rollouts/` and the scored
+outcomes are in `runs/demo/vavam/sim/aggregate/results-summary.json`.
+
+Use a fresh output directory for each run. To pin trials to a GPU use
+`DRIVER_GPU`. Concurrent runs need distinct `ALPASIM_RENDERER_PORT`,
+`ALPASIM_DRIVER_PORT`, and `BASEPORT` values.
+
+For training, evaluation protocols, and checkpoint export, see the
+[experiment log](PROGRESS.md) and [research results](../reports/summary.md).
+
+## Rebuild the README animation
+
+The animation runs both AlpaSim trackers on a generated path and requires
+no scenes or model weights.
+
+```bash
+"$PY" scripts/tracker_illustration.py
+```

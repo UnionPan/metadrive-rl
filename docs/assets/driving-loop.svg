@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 246" role="img" aria-labelledby="title desc">
+  <title id="title">VaVAM closed-loop driving architecture</title>
+  <desc id="desc">Camera frames and route commands feed VaVAM-B, which proposes a trajectory for AlpaSim to track. The next simulation camera frame closes the loop. An optional learned memory conditions VaVAM-B.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L6 3 L0 6" fill="none" stroke="#75d6bf" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="246" rx="16" fill="#10191c"/>
+  <g stroke="#75d6bf" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M310 130 H386"/>
+    <path d="M650 130 H726"/>
+    <path d="M862 170 V209 H173 V171"/>
+    <path d="M520 68 V87" stroke-dasharray="4 4"/>
+  </g>
+  <g fill="#1a272b" stroke="#38504d">
+    <rect x="34" y="88" width="276" height="83" rx="13"/>
+    <rect x="387" y="88" width="263" height="83" rx="13"/>
+    <rect x="728" y="88" width="278" height="83" rx="13"/>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" text-anchor="middle">
+    <g font-weight="650" font-size="21" fill="#edf6f1">
+      <text x="172" y="122">Camera + route</text>
+      <text x="519" y="122">VaVAM-B</text>
+      <text x="867" y="122">AlpaSim</text>
+    </g>
+    <g font-size="15" fill="#a7bdb8">
+      <text x="172" y="149">Eight frames of visual context</text>
+      <text x="519" y="149">Generates an ego trajectory</text>
+      <text x="867" y="149">Tracks it and moves the car</text>
+      <text x="520" y="231">Next camera observation</text>
+    </g>
+    <rect x="398" y="29" width="244" height="38" rx="19" fill="#213632" stroke="#42695d"/>
+    <text x="520" y="54" font-size="16" fill="#a9eedb">Optional AIS memory</text>
+  </g>
+</svg>
