@@ -56,6 +56,7 @@ done
 "$ready" || { tail -30 "$out/renderer.log"; exit 1; }
 
 interval=$((1000000 / rate))
+# VaVAM supplies three seconds of planned poses. A five-second request drops all minADE values.
 DRIVER_GPU="$gpu" DRIVER_SOURCE=external_renderer ALPASIM_RENDERER_ADDRS="[localhost:$port]" \
     DRIVER_OVERRIDES="inference.context_length=8 inference.subsample_factor=$((rate / 2)) model.checkpoint_path=$assets/VAM_width_1024_pretrained_139k.pt model.tokenizer_path=$assets/VQ_ds16_16384_llamagen_encoder.jit ${DRIVER_OVERRIDES:-}" \
     scripts/run_alpasim.sh "$out" vavam "scenes.scene_ids=[$scenes]" \
@@ -68,4 +69,5 @@ DRIVER_GPU="$gpu" DRIVER_SOURCE=external_renderer ALPASIM_RENDERER_ADDRS="[local
     "runtime.simulation_config.n_sim_steps=$((20 * rate))" \
     runtime.endpoints.driver.n_concurrent_rollouts=1 \
     runtime.endpoints.renderer.n_concurrent_rollouts=1 \
+    'eval.scorers.min_ade.time_deltas=[0.5,1.0,2.5,3.0]' \
     eval.allow_aggregation_with_failed_rollouts=True "$@"

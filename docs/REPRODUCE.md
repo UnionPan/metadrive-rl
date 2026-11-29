@@ -54,6 +54,14 @@ training frame spacing by sampling every other rendered frame.
 Open the MP4 alongside `outputs/demo/comparison/index.md`. The raw
 AlpaSim logs are in `runs/demo/vavam/sim/rollouts/` and the scored
 outcomes are in `runs/demo/vavam/sim/aggregate/results-summary.json`.
+AlpaSim can end the scored interval once the car leaves the reference
+corridor. Check the raw logs for incidents over the full period VaVAM
+was in control.
+
+```bash
+"$PY" -m metadrive_ais.evaluation.summarize \
+  runs/demo/vavam=default runs/demo/vavam-linear=linear --full-horizon-safety
+```
 
 Use a fresh output directory for each run. To pin trials to a GPU use
 `DRIVER_GPU`. Concurrent runs need distinct `ALPASIM_RENDERER_PORT`,

@@ -19,6 +19,9 @@ simulator-reward training.
 *Controlled AlpaSim test with a synthetic path and identical tracker inputs.
 The animation shows simulated vehicle motion over the first half-second.*
 
+AlpaSim can stop scoring before a rollout ends. The reproduction guide
+shows how to check the full drive for later incidents.
+
 ![Camera and route feed VaVAM-B, which proposes a trajectory. AlpaSim executes it and renders a new observation. Optional AIS memory conditions VaVAM-B.](docs/assets/driving-loop.svg)
 
 [Run the demo](docs/REPRODUCE.md) · [Research results](reports/summary.md) ·
