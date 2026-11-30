@@ -66,6 +66,12 @@ was in control.
   runs/demo/vavam=default runs/demo/vavam-linear=linear --full-horizon-safety
 ```
 
+For a 20-second replay, omit `runtime.simulation_config.n_sim_steps=20`. Add
+`+trafficsim.catk.loader.map_polyline_filter_mode=disabled` to both
+launch commands to keep the initial CATK distance crop from discarding
+map geometry farther along the drive. CATK still uses its 100 m per-step
+filter. Compare runs with the same traffic configuration.
+
 Use a fresh output directory for each run. To pin trials to a GPU use
 `DRIVER_GPU`. Concurrent runs need distinct `ALPASIM_RENDERER_PORT`,
 `ALPASIM_DRIVER_PORT`, and `BASEPORT` values.

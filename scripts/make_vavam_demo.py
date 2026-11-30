@@ -163,8 +163,12 @@ def render(
         output_params=["-movflags", "+faststart"],
     )
     writer.send(None)
+    incident_times = [
+        clip.handover + clip.first_incident[0] for clip in clips if clip.first_incident is not None
+    ]
+    playback_times = np.append(np.arange(0, end, 1 / FPS), end)
     try:
-        for time in np.arange(0, end + 0.5 / FPS, 1 / FPS):
+        for time in playback_times:
             frame = base.copy()
             draw = ImageDraw.Draw(frame)
             for x, color, clip in zip(panels, COLORS, clips, strict=True):
@@ -207,6 +211,10 @@ def render(
             )
             draw.text((640, 691), phase, anchor="mm", font=fonts[18], fill=TEXT)
             writer.send(frame.tobytes())
+        if any(end - 0.5 <= time <= end for time in incident_times):
+            final_frame = frame.tobytes()
+            for _ in range(FPS):
+                writer.send(final_frame)
     finally:
         writer.close()
 
