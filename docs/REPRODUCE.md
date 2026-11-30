@@ -41,8 +41,10 @@ SCENE=clipgt-4e05c75c-1fe9-4ff6-b94a-8e297c57a38a
 scripts/run_vavam.sh runs/demo/vavam "$SCENE" runtime.simulation_config.n_sim_steps=20
 VAVAM_TRACKER=linear scripts/run_vavam.sh runs/demo/vavam-linear "$SCENE" \
   runtime.simulation_config.n_sim_steps=20
-"$PY" scripts/make_gallery.py --out outputs/demo/comparison \
-  "Default tracker=runs/demo/vavam" "Linear tracker=runs/demo/vavam-linear"
+"$PY" scripts/make_vavam_demo.py \
+  runs/demo/vavam/sim/rollouts/"$SCENE"/*/rollout.asl \
+  runs/demo/vavam-linear/sim/rollouts/"$SCENE"/*/rollout.asl \
+  --show-incidents --out outputs/demo/tracker-comparison.mp4
 ```
 
 The launch script uses VaVAM-B's eight frames at 2 Hz and restores the
@@ -51,8 +53,9 @@ drive for four seconds before VaVAM takes control. Each run uses independent pol
 CATK sampling. `VAVAM_RATE=4` replans twice as often and keeps the
 training frame spacing by sampling every other rendered frame.
 
-Open the MP4 alongside `outputs/demo/comparison/index.md`. The raw
-AlpaSim logs are in `runs/demo/vavam/sim/rollouts/` and the scored
+Open `outputs/demo/tracker-comparison.mp4` for the synchronized cameras,
+speed, distance from the recorded path, and the first incident in each
+drive. The raw logs are in `runs/demo/vavam/sim/rollouts/` and the scored
 outcomes are in `runs/demo/vavam/sim/aggregate/results-summary.json`.
 AlpaSim can end the scored interval once the car leaves the reference
 corridor. Check the raw logs for incidents over the full period VaVAM

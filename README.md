@@ -20,7 +20,7 @@ simulator-reward training.
 The animation shows simulated vehicle motion over the first half-second.*
 
 AlpaSim can stop scoring before a rollout ends. The reproduction guide
-shows how to check the full drive for later incidents.
+builds a side-by-side MP4 with telemetry and flags later incidents.
 
 ![Camera and route feed VaVAM-B, which proposes a trajectory. AlpaSim executes it and renders a new observation. Optional AIS memory conditions VaVAM-B.](docs/assets/driving-loop.svg)
 
