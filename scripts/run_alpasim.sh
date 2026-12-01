@@ -11,6 +11,7 @@
 #        ALPASIM_STACK_GPU (single_gpu topology; default DRIVER_GPU),
 #        ALPASIM_DRIVER_PORT (6789), BASEPORT (6000),
 #        ALPASIM_RENDERER_ADDRS (YAML list, default [localhost:46100]),
+#        ALPASIM_DRIVER_ENTRYPOINT (optional Python script for the host service),
 #        ALPAMAYO_DTYPE (float16 on Turing; see patches/alpasim/0003),
 #        DRIVER_SOURCE (external_alpamayo: four Alpamayo cameras | external_renderer:
 #                       cameras from the driver's wizard preset, e.g. VaVAM),
@@ -29,7 +30,11 @@ export ALPASIM_RENDERER_ADDRS=${ALPASIM_RENDERER_ADDRS:-[localhost:46100]}
 export ALPASIM_STACK_GPU=${ALPASIM_STACK_GPU:-${DRIVER_GPU:-0}}
 
 mkdir -p "$LOG_DIR"
-CUDA_VISIBLE_DEVICES=${DRIVER_GPU:-0} "$PY" -m alpasim_driver.main \
+DRIVER_ENTRYPOINT=(-m alpasim_driver.main)
+if [[ -n "${ALPASIM_DRIVER_ENTRYPOINT:-}" ]]; then
+  DRIVER_ENTRYPOINT=("$ALPASIM_DRIVER_ENTRYPOINT")
+fi
+CUDA_VISIBLE_DEVICES=${DRIVER_GPU:-0} "$PY" "${DRIVER_ENTRYPOINT[@]}" \
   --config-path="$REPO/configs/driver" --config-name="$DRIVER" \
   output_dir="$LOG_DIR/driver" port="$ALPASIM_DRIVER_PORT" ${DRIVER_OVERRIDES:-} \
   > "$LOG_DIR/driver.log" 2>&1 &

@@ -1,0 +1,60 @@
+{
+  "default": {
+    "scene": "clipgt-metadrive-ridge-road",
+    "rollout": "1ae2add2-ed9c-11f1-bee2-c19486c77e9a",
+    "asl_sha256": "1fbe80dff33d6fb7fecc85b3ff9febc0a1d4be7a343208e377bbe6a577bb6d9d",
+    "camera_duration_s": 20.0,
+    "handover_s": 4.0,
+    "recording_frames": 401,
+    "policy_frames": 41,
+    "camera_context_sha256": [
+      "0fa8d55e95d57e76486c07728e98cdcd59654bf271994ef48dd19624cfb245cb",
+      "d506d0bc6196aaef8e6fbaf7568009b69edb6902d3b6fee66c5d3f218a0b4046",
+      "fbe468b8c9a7c734cd9ecfe98d4f27306e2b9ac77723c32304e8343fdc347251",
+      "998d76e4f0d9c6c61f9e25bb9b23e35a4de46be92ab38522bb198b3582be8de3",
+      "2b643b626067cab6a99184317cf54a49802d81d11839873a1dab7c868a0badcd",
+      "4aa5b9cd79bd782a13d8573705cef3d9528f959b15cc6db1a8427b46f53abe8c",
+      "f09dbba0189571d04fcb339c6804fced48ddc0a50bb017782037dbd3f6bcd1f2",
+      "f49fa19e1d3385f528416007267793054bc36912f39aba59fb31b6fde36ce90f"
+    ],
+    "route_sha256": "fb8b6700d17dd1a2dba1a8f20bf941a2864870935cbd1aea4e876274b7d33866",
+    "initial_state_sha256": "6b8eea632bac95fd0ebc75a6c794b8f7cfa6dfa7cc6436a4025c3686ad5307f9",
+    "initial_plan_sha256": "88c044f44dfd86e21690061ebab2fc32df66af2f2a7ea54f1be2a25623926eae",
+    "initial_speed_kmh": 79.19480209350586,
+    "first_plan_average_forward_speed_kmh": 48.54375,
+    "first_step_distance_from_reference_m": 2.9467969270867016,
+    "scored_status": "pass",
+    "scored_duration_s": 1.5,
+    "first_offroad_s": 2.5,
+    "first_at_fault_collision_s": null
+  },
+  "linear": {
+    "scene": "clipgt-metadrive-ridge-road",
+    "rollout": "4ee2100a-ed9c-11f1-bfbc-278b9568a36a",
+    "asl_sha256": "ac354e213dcc955cb65039cdab11a81240e04ebb04b418c130fcb03e6781d78b",
+    "camera_duration_s": 20.0,
+    "handover_s": 4.0,
+    "recording_frames": 401,
+    "policy_frames": 41,
+    "camera_context_sha256": [
+      "0fa8d55e95d57e76486c07728e98cdcd59654bf271994ef48dd19624cfb245cb",
+      "d506d0bc6196aaef8e6fbaf7568009b69edb6902d3b6fee66c5d3f218a0b4046",
+      "fbe468b8c9a7c734cd9ecfe98d4f27306e2b9ac77723c32304e8343fdc347251",
+      "998d76e4f0d9c6c61f9e25bb9b23e35a4de46be92ab38522bb198b3582be8de3",
+      "2b643b626067cab6a99184317cf54a49802d81d11839873a1dab7c868a0badcd",
+      "4aa5b9cd79bd782a13d8573705cef3d9528f959b15cc6db1a8427b46f53abe8c",
+      "f09dbba0189571d04fcb339c6804fced48ddc0a50bb017782037dbd3f6bcd1f2",
+      "f49fa19e1d3385f528416007267793054bc36912f39aba59fb31b6fde36ce90f"
+    ],
+    "route_sha256": "fb8b6700d17dd1a2dba1a8f20bf941a2864870935cbd1aea4e876274b7d33866",
+    "initial_state_sha256": "6b8eea632bac95fd0ebc75a6c794b8f7cfa6dfa7cc6436a4025c3686ad5307f9",
+    "initial_plan_sha256": "88c044f44dfd86e21690061ebab2fc32df66af2f2a7ea54f1be2a25623926eae",
+    "initial_speed_kmh": 79.19480209350586,
+    "first_plan_average_forward_speed_kmh": 48.54375,
+    "first_step_distance_from_reference_m": 0.005943698036141775,
+    "scored_status": "pass",
+    "scored_duration_s": 15.999999999999998,
+    "first_offroad_s": null,
+    "first_at_fault_collision_s": null
+  }
+}

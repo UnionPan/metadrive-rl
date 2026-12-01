@@ -5,26 +5,31 @@ We test VaVAM-B in NVIDIA AlpaSim, using its native eight-frame context as
 the baseline for approximate information state (AIS) memory and
 simulator-reward training.
 
-## What we found
+## Watch VaVAM-B drive in AlpaSim
 
-- **Tracking can cause early departures.** At highway speed, a plan that asks
-  for a sudden slowdown can make AlpaSim's default tracker steer away from a
-  nearly straight path. The stock linear tracker stays closer to the path.
-- **Imitation gains haven't carried over to driving.** The learned adapter
-  improved open-loop predictions. AIS memory and latent reinforcement
-  learning have yet to improve on stock VaVAM-B in closed loop.
+[![Front-camera footage from two AlpaSim rollouts. After VaVAM-B takes control, the default tracker leaves the road while the stock linear tracker follows it.](docs/assets/ridge-road-preview.gif)](https://cdn.jsdelivr.net/gh/UnionPan/metadrive-rl@main/docs/assets/ridge-road-tracker-comparison.mp4)
 
-![Two AlpaSim trackers follow the same synthetic plan at highway speed. The nonlinear tracker moves 2.56 m sideways in 0.5 seconds. The linear tracker moves 0.02 m.](docs/assets/tracker-handover.gif)
+[Watch the full drive](https://cdn.jsdelivr.net/gh/UnionPan/metadrive-rl@main/docs/assets/ridge-road-full-drive.mp4) ·
+[Watch both trackers](https://cdn.jsdelivr.net/gh/UnionPan/metadrive-rl@main/docs/assets/ridge-road-tracker-comparison.mp4) ·
+[Reproduce the demo](docs/RIDGE_ROAD.md)
 
-*Controlled AlpaSim test with a synthetic path and identical tracker inputs.
-The animation shows simulated vehicle motion over the first half-second.*
+AlpaSim captured these cameras during two 20-second GPU rollouts on Ridge Road,
+an original scene without traffic. The first **4 s** replay the reference drive.
+Pretrained VaVAM-B controls the remaining **16 s**.
 
-AlpaSim can stop scoring before a rollout ends. The reproduction guide
-builds a side-by-side MP4 with telemetry and flags later incidents.
+### What happened
 
-![Camera and route feed VaVAM-B, which proposes a trajectory. AlpaSim executes it and renders a new observation. Optional AIS memory conditions VaVAM-B.](docs/assets/driving-loop.svg)
+- **The tracker changed the outcome.** Both runs started VaVAM control at
+  79 km/h with the same first trajectory, which proposed about 49 km/h over
+  the next half-second. The default tracker moved 2.95 m from the reference
+  route in that half-second and went off-road **2.5 s after handover**. The
+  linear tracker was 0.01 m from the route at the same check and stayed
+  on-road for the full run.
+- **AIS gains remain open-loop.** The learned adapter improved imitation
+  metrics. AIS memory and latent reinforcement learning have yet to improve
+  on stock VaVAM-B in closed loop.
 
-[Run the demo](docs/REPRODUCE.md) · [Research results](reports/summary.md) ·
-[Project design](PROJECT_GUIDELINES.md) · [Sources and licenses](docs/SOURCES.md)
+[Rollout evidence](docs/assets/ridge-road-results.json) ·
+[Research results](reports/summary.md) · [Sources and licenses](docs/SOURCES.md)
 
 Code is Apache-2.0. Checkpoints and scenes use their providers' licenses.

@@ -1,5 +1,8 @@
 # Run VaVAM-B in AlpaSim
 
+The public [Ridge Road demo](RIDGE_ROAD.md) uses a scene generated from this repository.
+This guide runs the separate NuRec experiments.
+
 Use a CUDA-capable Linux host with Docker and NVIDIA Container Toolkit,
 `uv`, Rust, Git LFS, and Conda. The commands assume the default AlpaSim checkout
 at `~/ext/alpasim`. The host runs the VaVAM driver and gsplat renderer.
@@ -79,7 +82,7 @@ Use a fresh output directory for each run. To pin trials to a GPU use
 For training, evaluation protocols, and checkpoint export, see the
 [experiment log](PROGRESS.md) and [research results](../reports/summary.md).
 
-## Rebuild the README animation
+## Rebuild the synthetic tracker illustration
 
 The animation runs both AlpaSim trackers on a generated path and requires
 no scenes or model weights.
