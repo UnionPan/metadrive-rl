@@ -5,6 +5,15 @@ We test VaVAM-B in NVIDIA AlpaSim, using its native eight-frame context as
 the baseline for approximate information state (AIS) memory and
 simulator-reward training.
 
+## AlpaSim’s NuRec scenes
+
+NVIDIA published camera footage and a top-down view from an AlpaSim rollout
+on scene `clipgt-05bb8212`. The included guide runs VaVAM-B locally on the
+NuRec scene catalog under NVIDIA’s dataset terms.
+
+[Watch NVIDIA’s NuRec example](https://developer-blogs.nvidia.com/wp-content/uploads/2025/12/clipgt-05bb8212-63e1-40a8-b4fc-3142c0e94646_8ea25128-e5d7-11f0-b4f2-bfc6e1f1d86d_01.mp4) ·
+[Run VaVAM-B on NuRec](docs/REPRODUCE.md)
+
 ## Watch VaVAM-B drive in AlpaSim
 
 [![Front-camera footage from two AlpaSim rollouts. After VaVAM-B takes control, the default tracker leaves the road while the stock linear tracker follows it.](docs/assets/ridge-road-preview.gif)](https://cdn.jsdelivr.net/gh/UnionPan/metadrive-rl@main/docs/assets/ridge-road-tracker-comparison.mp4)
